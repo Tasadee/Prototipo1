@@ -1,0 +1,750 @@
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background: radial-gradient(circle at top, #1e293b 0, #020617 45%, #000 100%);
+  color: #e5e7eb;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header {
+  background-color: #111827;
+  padding: 12px 20px;
+  border-bottom: 1px solid #1f2937;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-header-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.app-header-subtitle {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.app-main {
+  display: flex;
+  flex: 1;
+}
+
+.app-sidebar {
+  width: 220px;
+  background-color: #020617;
+  border-right: 1px solid #1f2937;
+  padding: 16px 12px;
+}
+
+.app-sidebar-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #6b7290;
+  margin-bottom: 8px;
+}
+
+.app-sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.app-sidebar-item {
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+.app-sidebar-item:hover {
+  background-color: #1f2937;
+}
+
+.app-content {
+  flex: 1;
+  padding: 20px 28px 32px 28px;
+  overflow-y: auto;
+}
+
+.app-content-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.app-content-subtitle {
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+/* Ajustes root de Vite (se desactiva el layout centrado por defecto) */
+#root {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+/* tabla rrhh*/
+
+.rrhh-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #0b1220;
+  margin-top: 12px;
+  min-width: 800px;
+}
+
+.rrhh-table th,
+.rrhh-table td {
+  padding: 10px, 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  text-align: left;
+  font-size: 14px;
+}
+
+.rrhh-table thread th {
+  color: #9ca3af;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/*badges */
+.badge {
+  display: inline-block;
+  padding: 6px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge-pendiente { background: #374151; color: #fbbf24}
+.badge-aprobado { background: #052e12; color: #10b981}
+.badge-rechazado { background: #2b0d0d; color: #f87171}
+
+/* Botones */
+.btn {
+  margin-right: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  background: #111827;
+  color: #e5e7eb;
+}
+.btn:hover { opacity: 0.95; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #374151;
+  color: #e5e7eb;
+}
+
+.btn-danger {
+  background: #3b0f0f;
+  color: #ffe6e6;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2,6,23,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 80;
+}
+
+.modal {
+  width: 720px;
+  max-width: calc(100% - 40px);
+  background: #071022;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 12px 30px rgba(2,6,23,0.6);
+  color: #e5e7eb;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.modal-body {
+  padding: 8px 0 12px 0;
+  line-height: 1.4;
+  color: #d1d5db;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+/* Toast base */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  animation: fade-in 0.2s ease-out;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* Colores por tipo */
+.toast-success {
+  background: #065f46;   /* Verde oscuro */
+  border: 1px solid #10b981;
+}
+
+.toast-error {
+  background: #7f1d1d;   /* Rojo oscuro */
+  border: 1px solid #ef4444;
+}
+
+.toast-pending {
+  background: #1e3a8a;   /* Azul oscuro */
+  border: 1px solid #3b82f6;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* resaltar item activo del sidebar */
+.app-sidebar-item.active {
+  background-color: #1f2937;
+  font-weight: 700;
+}
+
+/* Fondo blur elegante */
+.modal-backdrop-glass {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* Caja del modal */
+.modal-modern {
+  width: 380px;
+  background: #0d1320;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(-15px);
+  transition: all 0.25s ease-in-out;
+  color: white;
+}
+
+/* Animación al mostrarse */
+.modal-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Icono superior */
+.modal-icon {
+  font-size: 42px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* Título */
+.modal-title {
+  text-align: center;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* Texto del mensaje */
+.modal-text {
+  text-align: center;
+  color: #cbd5e1;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+/* Pie de botones */
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* tarjetas dashboard (si ya las tienes, no hace falta) */
+.dash-card {
+  background: #0f1629;
+  padding: 16px;
+  border-radius: 12px;
+  width: 180px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.25);
+}
+
+.dash-card h3 {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.dash-num {
+  margin-top: 6px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.dash-subtitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+/* === CARDS GLOBALES === */
+.metric-card {
+  background: #0d1528;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid #1e293b;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+
+.metric-value {
+  font-size: 28px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.metric-label {
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+/* === CHART CARDS === */
+.chart-card {
+  background: #0d1528;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid #1e293b;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+  animation: fadeInUp .6s ease forwards;
+  opacity: 0;
+}
+
+.chart-title {
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+/* === ANIMACIÓN DE APARICIÓN === */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Sidebar moderno estilo tarjetas */
+
+.sidebar-modern {
+  width: 240px;
+  padding: 20px;
+  background: #0f172a;
+  min-height: 100vh;
+  border-right: 1px solid #1e293b;
+}
+
+.sidebar-title {
+  color: #e5e7eb;
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sidebar-card-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar-card {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 12px;
+  border: 2px solid transparent;
+  transition: all 0.22s ease;
+}
+
+.sidebar-card:hover {
+  background: #273449;
+  transform: translateX(3px);
+}
+
+.sidebar-card.active {
+  border: 2px solid #3b82f6;
+  background: #1e293b;
+  box-shadow: 0 0 8px #3b82f66b;
+}
+
+.sidebar-card-icon svg {
+  color: #93c5fd;
+}
+
+.sidebar-card.active .sidebar-card-icon svg {
+  color: #3b82f6;
+}
+
+.sidebar-card-label {
+  font-size: 15px;
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+/* ----------------------------- */
+/* HEADER MODERNO TIPO SAAS      */
+/* ----------------------------- */
+
+.header-modern {
+  height: 70px;
+  background: #0f172a;
+  border-bottom: 1px solid #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  color: #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.header-subtitle {
+  font-size: 13px;
+  color: #9ca3af;
+  margin: 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-user {
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.logout-btn {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.logout-btn:hover {
+  background: #273449;
+}
+/* --------------------------
+   RRHH - Tema oscuro SaaS
+   -------------------------- */
+
+   .rrhh-page {
+    padding: 20px;
+  }
+  
+  .rrhh-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  
+  .rrhh-stats {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  
+  .rrhh-stat {
+    color: #9ca3af;
+    font-size: 13px;
+  }
+  
+  /* Card principal */
+  .rrhh-card {
+    background: #0f1724;
+    border: 1px solid #1e293b;
+    padding: 16px;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(3,7,18,0.6);
+  }
+  
+  /* Controles */
+  .rrhh-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  
+  .input-search {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #273449;
+    background: #071022;
+    color: #e5e7eb;
+    min-width: 260px;
+  }
+  
+  .select-filter {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #273449;
+    background: #071022;
+    color: #e5e7eb;
+  }
+  
+  /* Tabla moderna */
+  .table-wrapper {
+    overflow-x: auto;
+    margin-top: 6px;
+  }
+  
+  .rrhh-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 820px;
+  }
+  
+  .rrhh-table thead th {
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #cbd5e1;
+    border-bottom: 1px solid #1e293b;
+    background: rgba(255,255,255,0.02);
+  }
+  
+  .rrhh-table tbody td {
+    padding: 12px 14px;
+    color: #e5e7eb;
+    vertical-align: middle;
+    border-bottom: 1px solid #0b1220;
+  }
+  
+  .rrhh-table tbody tr {
+    transition: background 0.18s ease, transform 0.12s ease;
+  }
+  
+  .rrhh-table tbody tr:hover {
+    background: rgba(255,255,255,0.02);
+    transform: translateX(3px);
+  }
+  
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    text-transform: none;
+  }
+  
+  .badge-aprobado { background: #10b981; color: #052e16; }
+  .badge-rechazado { background: #ef4444; color: #330706; }
+  .badge-pendiente { background: #f59e0b; color: #4a2d00; }
+  
+  /* Buttons */
+  .btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: transform .12s ease, box-shadow .12s ease;
+    background: #111827;
+    color: #e5e7eb;
+  }
+  
+  .btn:hover { transform: translateY(-2px); }
+  
+  .btn-outline {
+    background: transparent;
+    border: 1px solid #374151;
+    color: #e5e7eb;
+  }
+  
+  .btn-ghost {
+    background: transparent;
+    border: 1px dashed #334155;
+    color: #cbd5e1;
+  }
+  
+  .btn-danger {
+    background: linear-gradient(180deg,#b91c1c,#991b1b);
+    color: white;
+  }
+  
+  /* Pagination */
+  .rrhh-pagination {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 14px;
+  }
+  
+  .page-info {
+    color: #9ca3af;
+  }
+  
+  /* Responsive small */
+  @media (max-width: 900px) {
+    .rrhh-controls { flex-direction: column; align-items: stretch; }
+    .input-search { width: 100%; min-width: 0; }
+    .select-filter { width: 100%; min-width: 0; }
+    .rrhh-table { min-width: 600px; }
+  }
+  
+
+  /* --------------------------
+   IoT - Módulo Sensores
+   -------------------------- */
+
+.iot-sensor-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background .14s ease, transform .12s ease;
+  border: 1px solid transparent;
+}
+
+.iot-sensor-row:hover {
+  background: rgba(255,255,255,0.02);
+  transform: translateX(4px);
+}
+
+.iot-sensor-row.selected {
+  border: 1px solid #2563eb;
+  background: linear-gradient(180deg, rgba(59,130,246,0.06), rgba(59,130,246,0.02));
+}
+
+/* card reuse (we already used .card earlier) */
+.card {
+  background: #0f1724;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  color: #e5e7eb;
+}
+
+/* small utilities */
+.btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: transform .12s ease, box-shadow .12s ease;
+  background: #111827;
+  color: #e5e7eb;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #374151;
+  color: #e5e7eb;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px dashed #334155;
+  color: #cbd5e1;
+}
+
+.btn-danger {
+  background: linear-gradient(180deg,#b91c1c,#991b1b);
+  color: white;
+}
+
+.input-small {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #273449;
+  background: #071022;
+  color: #e5e7eb;
+}
