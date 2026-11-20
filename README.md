@@ -1,16 +1,69 @@
-# React + Vite
+# Portal TMG — Prototipo web (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Primer prototipo del portal web de **Maestranza TMG**, desarrollado para la evaluación del Proyecto de Integración de Ingeniería en Informática (INACAP). Es una SPA en React que reúne en un solo panel la gestión de solicitudes de RRHH, un dashboard con indicadores y el monitoreo de sensores IoT de la maquinaria.
 
-Currently, two official plugins are available:
+> Prototipo funcional con datos simulados: aún no se conecta a un backend ni a sensores físicos. La versión siguiente del proyecto integra telemetría real con ESP32 y una base de datos en Supabase.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Funcionalidades
 
-## React Compiler
+**Módulo RRHH**
+- Listado de solicitudes (permisos, vacaciones, cambios de turno) con búsqueda, filtro por estado y paginación.
+- Detalle de cada solicitud y acciones de aprobar o rechazar, con diálogo de confirmación y notificaciones (toast).
+- Persistencia en `localStorage`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Dashboard**
+- Gráficos de solicitudes por estado y tipo (Recharts), que se actualizan en vivo cuando cambia RRHH.
+- Exportación del dashboard a PDF (jsPDF + html2canvas).
 
-## Expanding the ESLint configuration
+**Monitoreo IoT**
+- Simulación de sensores (temperatura, humedad, CO₂ y vibración de motor) con lecturas cada 2 segundos.
+- Gráfico en tiempo real del sensor seleccionado y estado en línea / fuera de línea.
+- Alarmas por umbral configurable.
+- Exportación de lecturas a CSV.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tecnologías
+
+React 19 · Vite 7 · Recharts · lucide-react · jsPDF · html2canvas · ESLint
+
+## Cómo ejecutarlo
+
+Requisitos: Node.js 20 o superior.
+
+```bash
+git clone https://github.com/Tasadee/Prototipo1.git
+cd Prototipo1
+npm install
+npm run dev
+```
+
+Luego abre la URL que muestra la terminal (por defecto `http://localhost:5173`).
+
+Otros comandos:
+
+```bash
+npm run build     # compila para producción en dist/
+npm run preview   # sirve la compilación localmente
+npm run lint      # revisa el código con ESLint
+```
+
+## Estructura
+
+```
+src/
+├── App.jsx                  # Layout y navegación entre módulos
+├── components/
+│   ├── Header.jsx
+│   ├── Sidebar.jsx          # Menú lateral de módulos
+│   ├── Dashboard.jsx        # Indicadores y exportación a PDF
+│   ├── RRHH.jsx             # Gestión de solicitudes
+│   ├── RequestDetail.jsx    # Modal de detalle de solicitud
+│   ├── ConfirmDialog.jsx
+│   ├── Toast.jsx
+│   └── IoT.jsx              # Simulación y monitoreo de sensores
+└── index.css
+```
+
+## Autor
+
+**Tomás Lancapichún** — Estudiante de Ingeniería en Informática, INACAP Sede Osorno.
+[LinkedIn](https://www.linkedin.com/in/tomas-lancapichun-169499451)
